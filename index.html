@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資源班工作犬隊｜成德高中資源班系統入口</title>
-<meta name="description" content="成德高中資源班的系統入口：成績登記、IEP 會議時間、教材與歷屆試題。">
+<meta name="description" content="成德高中資源班的系統入口：成績登記、教材與歷屆試題。">
 <meta name="robots" content="noindex">
 
 <script>
@@ -22,8 +22,6 @@ const SYSTEMS = {
   teachers: [
     { name: "段考成績登記", url: "https://script.google.com/a/ms2.cdjh.hc.edu.tw/macros/s/AKfycbwl6VoNMPc-W0kvRrKByyl2L5MLrztPGlgxq2vQ73VqRebyTyRuBPCNdIqutimPpfE0/exec", dog: "dachshund", color: "blue", wide: true,
       desc: "填入學生的原始分數，系統會自動算出調整後成績。" },
-    { name: "IEP 會議時間", url: "https://script.google.com/a/macros/ms2.cdjh.hc.edu.tw/s/AKfycbzsTK8Prs2QY35j_zS-3IbLEmUuFhzDFBKNFLOXm7vD457DV7CX55AdhSRpaaUYolsyOg/exec", dog: "husky", color: "red",
-      desc: "回覆您哪幾節有空，方便安排會議。" },
     { name: "IEP 學習目標", url: "", dog: "collie", color: "green", hidden: true,
       desc: "期初填寫目標，期末回填達成情形。" }
   ],
@@ -44,7 +42,8 @@ const SYSTEMS = {
     { id: "work",  name: "工作紀錄",   dog: "shiba",     color: "sky",   desc: "服務紀錄、待辦與每月報表。" },
     { id: "case",  name: "個案紀錄本", dog: "formosan",  color: "yellow", desc: "晤談、學習狀況與課程紀錄。" },
     { id: "grade", name: "成績管理頁", dog: "dalmatian", color: "red", desc: "查看老師進度、寄信通知。" },
-    { id: "exam",  name: "特殊考場排程", dog: "corgi",     color: "green", desc: "延長考試時間、報讀與考場安排。" }
+    { id: "exam",  name: "特殊考場排程", dog: "corgi",     color: "green", desc: "延長考試時間、報讀與考場安排。" },
+    { id: "iep",   name: "IEP 會議時間", dog: "husky",     color: "blue",  desc: "查看老師回覆的空堂，安排會議時間。" }
   ]
 };
 </script>
@@ -68,6 +67,7 @@ section:first-of-type{margin-top:30px}
 h2{font-size:1.5rem}
 .head p{margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#mine .grid:not([data-n="3"]) .tile:last-child:nth-child(odd){grid-column:1/-1}
 #mine .grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:26px 26px 10px 10px;overflow:hidden;background:var(--c)}
 .tile.wide,#extras .tile:only-child,#teachers .tile.wide+.tile:last-child{grid-column:1/-1}
