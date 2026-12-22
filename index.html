@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資源班工作犬隊｜成德高中資源班系統入口</title>
-<meta name="description" content="成德高中資源班的系統入口：成績登記、教材與歷屆試題。">
+<meta name="description" content="成德高中資源班的系統入口：成績登記、IEP 會議時間、教材與歷屆試題。">
 <meta name="robots" content="noindex">
 
 <script>
@@ -22,6 +22,8 @@ const SYSTEMS = {
   teachers: [
     { name: "段考成績登記", url: "https://script.google.com/a/ms2.cdjh.hc.edu.tw/macros/s/AKfycbwl6VoNMPc-W0kvRrKByyl2L5MLrztPGlgxq2vQ73VqRebyTyRuBPCNdIqutimPpfE0/exec", dog: "dachshund", color: "blue", wide: true,
       desc: "填入學生的原始分數，系統會自動算出調整後成績。" },
+    { name: "IEP 會議時間", url: "https://script.google.com/a/macros/ms2.cdjh.hc.edu.tw/s/AKfycbzsTK8Prs2QY35j_zS-3IbLEmUuFhzDFBKNFLOXm7vD457DV7CX55AdhSRpaaUYolsyOg/exec", dog: "husky", color: "red",
+      desc: "回覆您哪幾節有空，方便安排會議。" },
     { name: "IEP 學習目標", url: "", dog: "collie", color: "green", hidden: true,
       desc: "期初填寫目標，期末回填達成情形。" }
   ],
@@ -31,14 +33,18 @@ const SYSTEMS = {
     { name: "歷屆試題詳解", url: "https://arial1013-cmd.github.io/exam-system/", dog: "beagle", color: "yellow",
       desc: "身障甄試與學測考古題，可以看詳解，也可以先作答。" }
   ],
+  /* 別人做的好用網站，說明裡請註明是誰做的 */
+  extras: [
+    { name: "身障生升學科系互動地圖", url: "https://static-webapp-ffd9d.web.app/", dog: "collie", color: "sky",
+      desc: "在臺灣地圖上找大專校院科系，查看落點參考。由 41 Studio 製作。" }
+  ],
   /* 這一區請不要把網址寫在這裡，因為檔案是公開的。
      請在網頁最下方按「我的工作台設定」，網址只會存在您自己的瀏覽器。 */
   mine: [
     { id: "work",  name: "工作紀錄",   dog: "shiba",     color: "sky",   desc: "服務紀錄、待辦與每月報表。" },
     { id: "case",  name: "個案紀錄本", dog: "formosan",  color: "yellow", desc: "晤談、學習狀況與課程紀錄。" },
     { id: "grade", name: "成績管理頁", dog: "dalmatian", color: "red", desc: "查看老師進度、寄信通知。" },
-    { id: "exam",  name: "特殊考場排程", dog: "corgi",     color: "green", desc: "延長考試時間、報讀與考場安排。" },
-    { id: "iep",   name: "IEP 會議時間", dog: "husky",     color: "blue",  desc: "查看老師回覆的空堂，安排會議時間。" }
+    { id: "exam",  name: "特殊考場排程", dog: "corgi",     color: "green", desc: "延長考試時間、報讀與考場安排。" }
   ]
 };
 </script>
@@ -64,7 +70,7 @@ h2{font-size:1.5rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 #mine .grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:26px 26px 10px 10px;overflow:hidden;background:var(--c)}
-.tile.wide,#teachers .tile.wide+.tile:last-child{grid-column:1/-1}
+.tile.wide,#extras .tile:only-child,#teachers .tile.wide+.tile:last-child{grid-column:1/-1}
 .c-blue{--c:var(--blue)}.c-red{--c:var(--red)}.c-yellow{--c:var(--yellow)}
 .c-green{--c:var(--green)}.c-navy{--c:var(--navy)}.c-sky{--c:var(--sky)}
 .art{height:176px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
@@ -122,6 +128,7 @@ dialog input{display:block;width:100%;margin-top:4px;padding:10px 12px;font:16px
     <section id="mine" hidden><div class="head"><h2>我的工作台</h2><p>只顯示在這個瀏覽器</p></div><div class="grid"></div></section>
     <section id="teachers"><div class="head"><h2>老師專區</h2><p>請用學校 Google 帳號開啟</p></div><div class="grid"></div></section>
     <section id="students"><div class="head"><h2>學生教材</h2><p>不用登入</p></div><div class="grid"></div></section>
+    <section id="extras"><div class="head"><h2>額外資源</h2><p>其他老師製作的網站</p></div><div class="grid"></div></section>
   </main>
   <footer>
     <p>新竹市立成德高中 特教老師 杜昀蓁，分機 406</p>
@@ -188,7 +195,7 @@ function tile(s){
   return el;
 }
 function draw(){
-  for(const k of ["teachers","students"]) document.querySelector(`#${k} .grid`).replaceChildren(...SYSTEMS[k].filter(s=>!s.hidden).map(tile));
+  for(const k of ["teachers","students","extras"]) document.querySelector(`#${k} .grid`).replaceChildren(...SYSTEMS[k].filter(s=>!s.hidden).map(tile));
   const m=load(), list=SYSTEMS.mine.filter(s=>ok(m[s.id])).map(s=>tile({...s,url:m[s.id]}));
   const sec=document.getElementById("mine");
   sec.hidden=!list.length; sec.querySelector(".grid").dataset.n=list.length; sec.querySelector(".grid").replaceChildren(...list);
