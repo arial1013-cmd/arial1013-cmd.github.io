@@ -38,7 +38,8 @@ const SYSTEMS = {
   mine: [
     { id: "work",  name: "工作紀錄",   dog: "shiba",     color: "sky",   desc: "服務紀錄、待辦與每月報表。" },
     { id: "case",  name: "個案紀錄本", dog: "formosan",  color: "yellow", desc: "晤談、學習狀況與課程紀錄。" },
-    { id: "grade", name: "成績管理頁", dog: "dalmatian", color: "red", desc: "查看老師進度、寄信通知。" }
+    { id: "grade", name: "成績管理頁", dog: "dalmatian", color: "red", desc: "查看老師進度、寄信通知。" },
+    { id: "exam",  name: "特殊考場排程", dog: "corgi",     color: "green", desc: "延長考試時間、報讀與考場安排。" }
   ]
 };
 </script>
@@ -62,7 +63,7 @@ section:first-of-type{margin-top:30px}
 h2{font-size:1.5rem}
 .head p{margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#mine .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mine .grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:26px 26px 10px 10px;overflow:hidden;background:var(--c)}
 .tile.wide,#teachers .tile.wide+.tile:last-child{grid-column:1/-1}
 .c-blue{--c:var(--blue)}.c-red{--c:var(--red)}.c-yellow{--c:var(--yellow)}
@@ -104,7 +105,7 @@ dialog input{display:block;width:100%;margin-top:4px;padding:10px 12px;font:16px
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(max-width:760px){
   .wrap{padding:30px 16px 24px}
-  .grid,#mine .grid{grid-template-columns:minmax(0,1fr)}
+  .grid,#mine .grid[data-n]{grid-template-columns:minmax(0,1fr)}
   .long{height:170px;padding:0 10px}
   .long .rear{width:89px;height:130px}.long .front{width:171px;height:130px}
   .long .mid{height:130px}.long .mid i{top:53px;height:50px}.long .mid i::after{height:11px}
@@ -191,7 +192,7 @@ function draw(){
   for(const k of ["teachers","students"]) document.querySelector(`#${k} .grid`).replaceChildren(...SYSTEMS[k].filter(s=>!s.hidden).map(tile));
   const m=load(), list=SYSTEMS.mine.filter(s=>ok(m[s.id])).map(s=>tile({...s,url:m[s.id]}));
   const sec=document.getElementById("mine");
-  sec.hidden=!list.length; sec.querySelector(".grid").replaceChildren(...list);
+  sec.hidden=!list.length; sec.querySelector(".grid").dataset.n=list.length; sec.querySelector(".grid").replaceChildren(...list);
 }
 const $=id=>document.getElementById(id);
 $("fields").innerHTML=SYSTEMS.mine.map(s=>`<label>${s.name}<input type="url" id="f-${s.id}" placeholder="https://" autocomplete="off"></label>`).join("");
