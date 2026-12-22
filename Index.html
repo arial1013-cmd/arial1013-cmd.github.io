@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資源班工作犬隊｜成德高中資源班系統入口</title>
+<meta name="description" content="成德高中資源班的系統入口：成績登記、IEP 會議時間、教材與歷屆試題。">
+<meta name="robots" content="noindex">
+
+<script>
+/* ============================================================
+   要修改的地方都在這一區。
+   把網址貼進 url 的引號裡就會生效；留空會顯示「準備中」。
+   加上 hidden: true 就不會出現在網頁上，要恢復時刪掉這幾個字。
+   新增系統：複製一整組 { … }，貼在下面再改內容。
+   dog 可以填：dachshund 臘腸狗（只適合寬版）、collie 邊境牧羊犬、husky 哈士奇、
+               golden 黃金獵犬、beagle 米格魯、shiba 柴犬、
+               formosan 台灣犬、dalmatian 大麥町、corgi 柯基
+   color 可以填：blue、red、yellow、green、navy、sky
+   ============================================================ */
+const SYSTEMS = {
+  teachers: [
+    { name: "段考成績登記", url: "https://script.google.com/a/ms2.cdjh.hc.edu.tw/macros/s/AKfycbwl6VoNMPc-W0kvRrKByyl2L5MLrztPGlgxq2vQ73VqRebyTyRuBPCNdIqutimPpfE0/exec", dog: "dachshund", color: "blue", wide: true,
+      desc: "填入學生的原始分數，系統會自動算出調整後成績。" },
+    { name: "IEP 會議時間", url: "https://script.google.com/a/macros/ms2.cdjh.hc.edu.tw/s/AKfycbzsTK8Prs2QY35j_zS-3IbLEmUuFhzDFBKNFLOXm7vD457DV7CX55AdhSRpaaUYolsyOg/exec", dog: "husky", color: "red",
+      desc: "回覆您哪幾節有空，方便安排會議。" },
+    { name: "IEP 學習目標", url: "", dog: "collie", color: "green", hidden: true,
+      desc: "期初填寫目標，期末回填達成情形。" }
+  ],
+  students: [
+    { name: "教材索引", url: "https://arial1013-cmd.github.io/material-index/", dog: "golden", color: "navy",
+      desc: "英文、數學互動練習，依年級和單元查找。" },
+    { name: "歷屆試題詳解", url: "https://arial1013-cmd.github.io/exam-system/", dog: "beagle", color: "yellow",
+      desc: "身障甄試與學測考古題，可以看詳解，也可以先作答。" }
+  ],
+  /* 這一區請不要把網址寫在這裡，因為檔案是公開的。
+     請在網頁最下方按「我的工作台設定」，網址只會存在您自己的瀏覽器。 */
+  mine: [
+    { id: "work",  name: "工作紀錄",   dog: "shiba",     color: "sky",   desc: "服務紀錄、待辦與每月報表。" },
+    { id: "case",  name: "個案紀錄本", dog: "formosan",  color: "yellow", desc: "晤談、學習狀況與課程紀錄。" },
+    { id: "grade", name: "成績管理頁", dog: "dalmatian", color: "red", desc: "查看老師進度、寄信通知。" }
+  ]
+};
+</script>
+
+<style>
+:root{
+  --ink:#1b2b4b; --page:#dcebf3; --paper:#fff;
+  --blue:#2f6fc4; --red:#d9483b; --yellow:#f6c832; --green:#3f9560; --navy:#24427c; --sky:#7fc0e4;
+  --round:"Yuanti TC","Hiragino Maru Gothic ProN","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  --body:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body);color-scheme:light}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px 32px}
+h1,h2,h3{font-family:var(--round);font-weight:900;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.02em}
+.lead{margin:10px 0 0;font-size:1.1rem}
+section{margin-top:44px}
+section:first-of-type{margin-top:30px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:16px}
+h2{font-size:1.5rem}
+.head p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#mine .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:26px 26px 10px 10px;overflow:hidden;background:var(--c)}
+.tile.wide,#teachers .tile.wide+.tile:last-child{grid-column:1/-1}
+.c-blue{--c:var(--blue)}.c-red{--c:var(--red)}.c-yellow{--c:var(--yellow)}
+.c-green{--c:var(--green)}.c-navy{--c:var(--navy)}.c-sky{--c:var(--sky)}
+.art{height:176px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.art svg{display:block}
+.face{width:220px;height:176px;overflow:visible}
+.face .up{transform:translateY(16px);transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+.paws{position:absolute;left:50%;top:160px;width:150px;margin-left:-75px;z-index:2}
+.label{position:relative;background:var(--paper);padding:26px 24px 20px;flex:1}
+.label h3{font-size:1.45rem}
+.label p{margin:6px 0 0}
+.soon{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:6px;background:var(--page);font:700 .85rem/1.6 var(--body);vertical-align:middle}
+.tongue{opacity:0;transition:opacity .15s}
+a.tile:hover .up,a.tile:focus-visible .up{transform:none}
+a.tile:hover .tongue,a.tile:focus-visible .tongue{opacity:1}
+a.tile:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+/* 臘腸狗：中間身體會跟著螢幕寬度拉長 */
+.long{height:210px;padding:0 5%;align-items:flex-end}
+.long .rear{width:130px;height:190px;flex:none;margin-right:-1px}
+.long .front{width:250px;height:190px;flex:none;margin-left:-1px}
+.long .mid{flex:1;height:190px;min-width:0;position:relative}
+.long .mid i{position:absolute;left:0;right:0;top:78px;height:72px;background:#8a4a24}
+.long .mid i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#c98146}
+.tail{transform-origin:62px 92px}
+a.tile:hover .tail,a.tile:focus-visible .tail{animation:wag .28s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+.wide .label{padding-top:20px}
+footer{margin-top:52px;padding-top:18px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer p{margin:0}
+button{font:700 1rem/1.4 var(--body);color:var(--ink);background:none;border:2px solid var(--ink);border-radius:8px;padding:9px 16px;cursor:pointer;min-height:44px}
+button.main{background:var(--ink);color:#fff}
+dialog{border:0;border-radius:18px;padding:28px;width:min(560px,calc(100vw - 32px));color:var(--ink);font:inherit}
+dialog::backdrop{background:rgb(27 43 75/.6)}
+dialog p{margin:10px 0 0}
+dialog label{display:block;font-weight:700;margin-top:16px}
+dialog input{display:block;width:100%;margin-top:4px;padding:10px 12px;font:16px/1.4 var(--body);color:var(--ink);border:2px solid #6d7c98;border-radius:8px;background:#fff}
+.err{color:#b3261e;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){
+  .wrap{padding:30px 16px 24px}
+  .grid,#mine .grid{grid-template-columns:minmax(0,1fr)}
+  .long{height:170px;padding:0 10px}
+  .long .rear{width:89px;height:130px}.long .front{width:171px;height:130px}
+  .long .mid{height:130px}.long .mid i{top:53px;height:50px}.long .mid i::after{height:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>資源班工作犬隊</h1>
+    <p class="lead">成德高中資源班的系統入口。點一隻狗，牠就帶您過去。</p>
+  </header>
+  <main>
+    <section id="mine" hidden><div class="head"><h2>我的工作台</h2><p>只顯示在這個瀏覽器</p></div><div class="grid"></div></section>
+    <section id="teachers"><div class="head"><h2>老師專區</h2><p>請用學校 Google 帳號開啟</p></div><div class="grid"></div></section>
+    <section id="students"><div class="head"><h2>學生教材</h2><p>不用登入</p></div><div class="grid"></div></section>
+  </main>
+  <footer>
+    <p>新竹市立成德高中 特教老師 杜昀蓁，分機 406</p>
+    <button type="button" id="open">我的工作台設定</button>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <form method="dialog" novalidate>
+    <h2 id="dt">我的工作台設定</h2>
+    <p>網址只存在這個瀏覽器，換裝置要重新貼一次。請不要在共用電腦上設定。</p>
+    <div id="fields"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button type="button" class="main" id="save">儲存</button>
+      <button type="submit">取消</button>
+      <button type="button" id="clear">清除全部網址</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ---------- 狗狗圖 ---------- */
+const eye=(x,y,c="#1d1a1a",r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${c!=="#1d1a1a"?`<circle cx="${x}" cy="${y}" r="${r*.55}" fill="#1d1a1a"/>`:""}<circle cx="${x+2.6}" cy="${y-2.8}" r="2.5" fill="#fff"/>`;
+const eyes=(c,y=92)=>eye(83,y,c)+eye(137,y,c);
+const nose=(line="#1d1a1a")=>`<path class="tongue" d="M101 134h18v14a9 9 0 0 1-18 0z" fill="#ef7f8d"/><path d="M110 122v10M110 132q-9 9-18 2M110 132q9 9 18 2" fill="none" stroke="${line}" stroke-width="3.4" stroke-linecap="round"/><path d="M97 113q13-8 26 0q1 11-13 14q-14-3-13-14z" fill="#1d1a1a"/>`;
+const body=(c,chest,collar="#1b2b4b")=>`<path d="M52 200q2-52 58-52t58 52z" fill="${c}"/>${chest?`<path d="M82 200q2-44 28-44t28 44z" fill="${chest}"/>`:""}<path d="M72 157q38 20 76 0l3 11q-41 21-82 0z" fill="${collar}"/><circle cx="110" cy="177" r="8" fill="#fff" stroke="${collar}" stroke-width="3"/>`;
+const skull=c=>`<path d="M52 98q0-58 58-58t58 58q0 58-58 58t-58-58z" fill="${c}"/>`;
+const both=s=>s+`<g transform="matrix(-1 0 0 1 220 0)">${s}</g>`;
+const upEar=(o,i)=>both(`<path d="M56 86Q48 34 62 12Q88 26 102 50z" fill="${o}"/><path d="M65 66Q60 40 66 27Q80 36 88 50z" fill="${i}"/>`);
+const flop=(c,len=66)=>both(`<path d="M74 46Q36 44 34 84Q32 ${70+len} 50 ${74+len}Q70 ${66+len} 70 92z" fill="${c}"/>`);
+const DOGS={
+  collie:{n:"邊境牧羊犬",p:"#fff",s:()=>body("#26282e","#fff","#d9483b")+both(`<path d="M58 80Q42 46 56 18Q86 26 100 48z" fill="#26282e"/><path d="M56 18Q34 28 38 54Q54 52 70 34z" fill="#454850"/>`)+skull("#26282e")+`<path d="M103 40h14q3 40 27 64q8 48-34 52q-42-4-34-52q24-24 27-64z" fill="#fff"/>`+eyes("#9a5a1e",90)+nose()},
+  husky:{n:"哈士奇",p:"#fff",s:()=>body("#5c6878","#fff","#1b2b4b")+upEar("#5c6878","#e9b9b4")+skull("#5c6878")+`<path d="M110 66q8-14 28-10q24 8 22 48q-4 50-50 52q-46-2-50-52q-2-40 22-48q20-4 28 10z" fill="#fff"/>`+eyes("#4fa9dd",92)+nose()},
+  golden:{n:"黃金獵犬",p:"#e9ae5b",s:()=>body("#e2a04a","#f4cd8c","#d9483b")+skull("#e9ae5b")+flop("#c57f31",62)+`<ellipse cx="110" cy="126" rx="32" ry="27" fill="#f8dcaa"/>`+eyes()+nose()},
+  beagle:{n:"米格魯",p:"#fff",s:()=>body("#38302c","#fff","#2f6fc4")+skull("#c67c3a")+`<path d="M104 40h12q0 34 14 56q18 14 14 36q-8 24-34 24t-34-24q-4-22 14-36q14-22 14-56z" fill="#fff"/>`+flop("#854a22",72)+eyes()+nose()},
+  shiba:{n:"柴犬",p:"#fff",s:()=>body("#d9843b","#fff","#d9483b")+upEar("#d9843b","#f7dcc0")+skull("#d9843b")+`<path d="M58 118q8-20 28-12q12-10 24-10t24 10q20-8 28 12q-10 38-52 38t-52-38z" fill="#fff"/><ellipse cx="85" cy="72" rx="8" ry="5" fill="#fff"/><ellipse cx="135" cy="72" rx="8" ry="5" fill="#fff"/>`+eyes()+nose()},
+  formosan:{n:"台灣犬",p:"#2a2829",s:()=>body("#2a2829","","#d9483b")+upEar("#2a2829","#8d6a66")+skull("#2a2829")+`<ellipse cx="110" cy="126" rx="29" ry="24" fill="#4b4647"/>`+eyes("#d99a3c")+nose("#111")},
+  dalmatian:{n:"大麥町",p:"#fff",s:()=>body("#fff","","#1b2b4b")+skull("#fff")+flop("#26262a",50)+`<g fill="#26262a"><ellipse cx="99" cy="58" rx="8" ry="6"/><circle cx="124" cy="52" r="5"/><circle cx="131" cy="70" r="6"/><circle cx="76" cy="122" r="5.5"/><circle cx="148" cy="116" r="6"/><circle cx="87" cy="143" r="4"/><circle cx="76" cy="184" r="7"/><circle cx="143" cy="180" r="8"/></g>`+eyes()+nose()},
+  corgi:{n:"柯基",p:"#fff",s:()=>body("#e08f43","#fff","#2f6fc4")+upEar("#e08f43","#f6cdb4")+skull("#e08f43")+`<path d="M104 40h12q2 38 18 58q16 10 12 32q-10 26-36 26t-36-26q-4-22 12-32q16-20 18-58z" fill="#fff"/>`+eyes()+nose()}
+};
+const face=k=>{const d=DOGS[k]||DOGS.corgi;return `<div class="art"><svg class="face" viewBox="0 0 220 176" aria-hidden="true"><g class="up">${d.s()}</g></svg></div>
+<svg class="paws" viewBox="0 0 150 34" aria-hidden="true">${[8,100].map(x=>`<rect x="${x}" y="1" width="42" height="31" rx="15" fill="${d.p}" stroke="#1b2b4b" stroke-width="2"/><path d="M${x+15} 20v10M${x+27} 20v10" stroke="${k==="formosan"?"#8d8889":"#1b2b4b"}" stroke-width="2.4" stroke-linecap="round"/>`).join("")}</svg>`};
+/* 身體在 y=78–150，三段要對齊 */
+const dachshund=()=>`<div class="art long" aria-hidden="true">
+<svg class="rear" viewBox="0 0 130 190"><path class="tail" d="M66 96Q22 92 10 44" fill="none" stroke="#8a4a24" stroke-width="12" stroke-linecap="round"/><path d="M130 78H92q-40 0-40 40v14q0 18 14 18h64z" fill="#8a4a24"/><path d="M62 134h68v16H70q-6 0-8-16z" fill="#c98146"/><path d="M60 116h44v62q0 12-12 12H64q-10 0-8-12z" fill="#8a4a24"/><path d="M57 176h47v2q0 12-12 12H64q-8 0-7-14z" fill="#c98146"/></svg>
+<div class="mid"><i></i></div>
+<svg class="front" viewBox="0 0 250 190"><path d="M0 78h36Q74 74 84 40l50 30q-8 80-40 80H0z" fill="#8a4a24"/><path d="M0 134h108q-6 16-18 16H0z" fill="#c98146"/><path d="M44 116h46v72q0 2-2 2H50q-8 0-6-12z" fill="#8a4a24"/><path d="M44 176h46q10 2 10 14H50q-7 0-6-14z" fill="#c98146"/><path d="M78 62l56 28-7 13-58-27z" fill="#f6c832"/><path d="M86 58Q84 14 130 12Q158 12 172 38L226 56Q240 62 236 74Q230 86 206 86H150Q92 92 86 58z" fill="#8a4a24"/><path d="M160 70q30 2 76 2q-4 14-30 14h-52q-6-8 6-16z" fill="#c98146"/><path class="tongue" d="M192 84h18v14a9 9 0 0 1-18 0z" fill="#ef7f8d"/><ellipse cx="231" cy="58" rx="10" ry="8" fill="#1d1a1a"/>${eye(156,42)}<ellipse cx="156" cy="27" rx="7" ry="4" fill="#c98146"/><path d="M104 24Q76 34 78 78Q82 112 102 108Q124 100 122 58Q122 28 104 24z" fill="#5f2f15"/></svg></div>`;
+
+/* ---------- 畫面 ---------- */
+const KEY="cdjh-portal-mine";
+let mem={};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem}};
+const store=v=>{mem=v;try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(e){return false}};
+const ok=u=>{try{return new URL(u).protocol==="https:"}catch(e){return false}};
+function tile(s){
+  const live=ok(s.url), el=document.createElement(live?"a":"div");
+  el.className=`tile c-${s.color}${s.wide?" wide":""}`;
+  if(live) el.href=s.url;
+  el.innerHTML=(s.dog==="dachshund"?dachshund():face(s.dog))+`<div class="label"><h3></h3><p></p></div>`;
+  el.querySelector("h3").textContent=s.name;
+  el.querySelector("p").textContent=s.desc;
+  if(!live){const b=document.createElement("span");b.className="soon";b.textContent="準備中";el.querySelector("h3").append(b)}
+  return el;
+}
+function draw(){
+  for(const k of ["teachers","students"]) document.querySelector(`#${k} .grid`).replaceChildren(...SYSTEMS[k].filter(s=>!s.hidden).map(tile));
+  const m=load(), list=SYSTEMS.mine.filter(s=>ok(m[s.id])).map(s=>tile({...s,url:m[s.id]}));
+  const sec=document.getElementById("mine");
+  sec.hidden=!list.length; sec.querySelector(".grid").replaceChildren(...list);
+}
+const $=id=>document.getElementById(id);
+$("fields").innerHTML=SYSTEMS.mine.map(s=>`<label>${s.name}<input type="url" id="f-${s.id}" placeholder="https://" autocomplete="off"></label>`).join("");
+$("open").onclick=()=>{const m=load();SYSTEMS.mine.forEach(s=>$("f-"+s.id).value=m[s.id]||"");$("err").textContent="";$("dlg").showModal()};
+function save(){
+  const v={};
+  for(const s of SYSTEMS.mine){const u=$("f-"+s.id).value.trim();if(!u)continue;
+    if(!ok(u)){$("err").textContent=`「${s.name}」的網址要以 https:// 開頭，請重新貼上。`;$("f-"+s.id).focus();return}
+    v[s.id]=u}
+  const kept=store(v);draw();
+  if(!kept){$("err").textContent="這個瀏覽器不允許儲存，關掉網頁後網址會消失。";return}
+  $("dlg").close();scrollTo(0,0);
+}
+$("save").onclick=save;
+$("fields").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();save()}};
+$("clear").onclick=()=>{store({});draw();$("dlg").close()};
+draw();
+</script>
+</body>
+</html>
