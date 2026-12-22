@@ -181,7 +181,7 @@ const ok=u=>{try{return new URL(u).protocol==="https:"}catch(e){return false}};
 function tile(s){
   const live=ok(s.url), el=document.createElement(live?"a":"div");
   el.className=`tile c-${s.color}${s.wide?" wide":""}`;
-  if(live) el.href=s.url;
+  if(live){el.href=s.url;el.target="_blank";el.rel="noopener"}
   el.innerHTML=(s.dog==="dachshund"?dachshund():face(s.dog))+`<div class="label"><h3></h3><p></p></div>`;
   el.querySelector("h3").textContent=s.name;
   el.querySelector("p").textContent=s.desc;
